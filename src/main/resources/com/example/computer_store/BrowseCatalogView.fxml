@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.BrowseCatalogController">
+    <center>
+        <TableView fx:id="productTable" prefHeight="450" prefWidth="600" style="-fx-background-color: aquamarine;">
+            <columns>
+                <TableColumn fx:id="nameColumn" maxWidth="150.0" minWidth="150.0" prefWidth="159.0" resizable="false" text="Название" />
+                <TableColumn fx:id="descriptionColumn" maxWidth="240.0" minWidth="240.0" prefWidth="240.0" resizable="false" text="Описание" />
+                <TableColumn fx:id="priceColumn" maxWidth="85.0" minWidth="85.0" prefWidth="85.0" resizable="false" text="Цена" />
+                <TableColumn fx:id="quantityColumn" maxWidth="120" minWidth="120.0" prefWidth="120" resizable="false" text="Количество" />
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine; -fx-border-radius: 10;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.StartController">
+    <children>
+
+        <VBox alignment="CENTER" layoutX="108.0" layoutY="148.0" prefHeight="184.0" prefWidth="288.0" spacing="20">
+
+            <Button onAction="#onLoginButtonClick" prefWidth="209.0" style="-fx-background-color: lightcyan; -fx-background-radius: 15;" text="Вход" textFill="#534d4d">
+            <font>
+               <Font size="16.0" />
+            </font></Button>
+            <Button onAction="#onRegisterButtonClick" prefWidth="200.0" style="-fx-background-color: lightcyan; -fx-background-radius: 15;" text="Регистрация">
+            <font>
+               <Font size="16.0" />
+            </font></Button>
+        </VBox>
+         <Label layoutX="162.0" layoutY="44.0" prefHeight="72.0" prefWidth="226.0" style="-fx-font-size: 32px; -fx-font-weight: bold;" text="TECHSTORE" textAlignment="CENTER">
+         <font>
+            <Font name="Tahoma" size="36.0" />
+         </font></Label>
+
+    </children>
+</AnchorPane>

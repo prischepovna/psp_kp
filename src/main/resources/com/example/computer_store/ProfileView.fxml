@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<GridPane hgap="10" prefWidth="369.0" style="-fx-background-color: aquamarine;" vgap="10" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.ProfileController">
+
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="25.0" top="15.0" />
+    </padding>
+
+    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Профиль пользователя" GridPane.columnSpan="2">
+      <font>
+         <Font name="Tahoma" size="14.0" />
+      </font></Label>
+
+    <Label text="Логин:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+    <Label fx:id="lblUsername" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+    <Label text="Пароль:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+    <Label fx:id="lblPassword" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+    <Label text="Имя:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+    <Label fx:id="lblFullName" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+    <Label text="Телефон:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+    <Label fx:id="lblPhone" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+    <Label text="Почта:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+    <Label fx:id="lblEmail" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+    <Button fx:id="btnEditLoginPass" maxWidth="Infinity" onAction="#onEditLoginPassClicked" style="-fx-background-color: lightcyan;" text="Изменить логин и пароль" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+    <Button fx:id="btnEditPersonalInfo" maxWidth="Infinity" onAction="#onEditPersonalInfoClicked" style="-fx-background-color: lightcyan;" text="Изменить личные данные" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+   <columnConstraints>
+      <ColumnConstraints />
+      <ColumnConstraints />
+   </columnConstraints>
+   <rowConstraints>
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+   </rowConstraints>
+
+</GridPane>

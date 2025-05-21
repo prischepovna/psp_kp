@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane prefHeight="426" prefWidth="505" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.ClientMainMenuController">
+    <VBox alignment="CENTER" spacing="10" style="-fx-background-color: aquamarine;">
+        <Label text="Меню клиента">
+            <font>
+                <Font name="Tahoma" size="24.0" />
+            </font></Label>
+        <Label text="">
+            <Font name="Tahoma" size="24.0" />
+        </Label>
+        <Button onAction="#onViewProfileClicked" style="-fx-background-color: lightcyan;" text="Просмотр личного кабинета" textAlignment="JUSTIFY">
+         <font>
+            <Font size="14.0" />
+         </font>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets></Button>
+        <Button onAction="#onPlaceOrderClicked" style="-fx-background-color: lightcyan;" text="Оформление заказа">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+        <Button onAction="#onAddToCartClicked" style="-fx-background-color: lightcyan;" text="Просмотр корзины">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+        <Button onAction="#onCompareProductsClicked" style="-fx-background-color: lightcyan;" text="Сравнение товаров">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+        <Button onAction="#onOrderHistoryClicked" style="-fx-background-color: lightcyan;" text="Просмотр истории заказов">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+        <Button onAction="#onSearchProductsClicked" style="-fx-background-color: lightcyan;" text="Поиск товаров">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+        <Button onAction="#onSupportRequestClicked" style="-fx-background-color: lightcyan;" text="Обращение в службу поддержки">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+        <Button onAction="#onBrowseCatalogClicked" style="-fx-background-color: lightcyan;" text="Просмотр каталога">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+    </VBox>
+</StackPane>

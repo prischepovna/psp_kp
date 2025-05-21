@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.computer_store.client.controller.CartController" prefWidth="600" prefHeight="400">
+    <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Название" prefWidth="150"/>
+            <TableColumn fx:id="priceColumn" text="Цена за шт." prefWidth="100"/>
+            <TableColumn fx:id="quantityColumn" text="Количество" prefWidth="150"/>
+            <TableColumn fx:id="totalPriceColumn" text="Сумма" prefWidth="100"/>
+            <TableColumn fx:id="removeColumn" text="Удалить" prefWidth="70"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="20" alignment="CENTER_RIGHT">
+        <Label text="Общая сумма:"/>
+        <Label fx:id="totalSumLabel" text="0.0" style="-fx-font-weight: bold;"/>
+        <Button text="Оформить заказ" onAction="#onCheckoutClicked"/>
+        <Button text="Закрыть" onAction="#onCloseClicked"/>
+    </HBox>
+</VBox>

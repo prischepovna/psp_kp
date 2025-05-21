@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.ManageClientsController">
+    <top>
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Управление клиентами" textAlignment="CENTER" BorderPane.alignment="CENTER">
+         <font>
+            <Font name="Tahoma" size="14.0" />
+         </font></Label>
+    </top>
+    <center>
+        <TableView fx:id="clientsTable" prefHeight="300" style="-fx-background-color: lightcyan;">
+            <columns>
+                <TableColumn fx:id="idColumn" editable="false" text="ID" />
+                <TableColumn fx:id="nameColumn" editable="false" prefWidth="296.7999725341797" text="Имя" />
+                <TableColumn fx:id="phoneColumn" editable="false" minWidth="0.0" prefWidth="129.60003662109375" text="Телефон" />
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER" spacing="10">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+            <Button onAction="#onAddClient" style="-fx-background-color: lightcyan;" text="Добавить" />
+            <Button onAction="#onEditClient" style="-fx-background-color: lightcyan;" text="Редактировать" />
+            <Button onAction="#onDeleteClient" style="-fx-background-color: lightcyan;" text="Удалить" />
+        </HBox>
+    </bottom>
+</BorderPane>
