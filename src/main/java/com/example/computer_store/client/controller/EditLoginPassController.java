@@ -8,6 +8,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import static com.example.computer_store.util.PasswordUtil.hashPassword;
+
 public class EditLoginPassController {
 
     @FXML private TextField loginField;
@@ -28,7 +30,8 @@ public class EditLoginPassController {
         String newLogin = loginField.getText().trim();
         String newPass = passwordField.getText();
         String confirmPass = confirmPasswordField.getText();
-
+        newPass = hashPassword(newPass);
+        confirmPass = hashPassword(confirmPass);
         if (newLogin.isEmpty() || newPass.isEmpty() || confirmPass.isEmpty()) {
             showAlert("Ошибка", "Заполните все поля.");
             return;

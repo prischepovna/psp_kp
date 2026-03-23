@@ -10,6 +10,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 
+import static com.example.computer_store.util.PasswordUtil.hashPassword;
+
 public class RegisterController {
 
     @FXML private TextField usernameField;
@@ -39,7 +41,7 @@ public class RegisterController {
         ) {
             User newUser = new User();
             newUser.setUsername(usernameField.getText());
-            newUser.setPassword(passwordField.getText());
+            newUser.setPassword(hashPassword(passwordField.getText()));
             newUser.setFullName(fullNameField.getText());
             newUser.setEmail(emailField.getText());
             newUser.setPhone(phoneField.getText());

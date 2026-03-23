@@ -2,16 +2,15 @@ package com.example.computer_store.server.handler;
 
 import com.example.computer_store.dto.Request;
 import com.example.computer_store.dto.Response;
-import com.example.computer_store.server.model.CartItem;
-import com.example.computer_store.server.model.Category;
-import com.example.computer_store.server.model.User;
-import com.example.computer_store.server.service.CartService;
+import com.example.computer_store.server.model.*;
 import com.example.computer_store.server.service.CategoryService;
-import com.example.computer_store.server.service.UserService;
-import com.example.computer_store.server.model.Product;
+import com.example.computer_store.server.service.OrderService;
 import com.example.computer_store.server.service.ProductService;
+import com.example.computer_store.server.service.UserService;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +27,9 @@ public class ClientHandler implements Runnable {
 
     private final CategoryService categoryService = new CategoryService();
 
-    private CartService cartService = new CartService();
+    private OrderService orderService = new OrderService();
+
+    User existingUser = new User();
 
 
     @Override
@@ -53,7 +54,7 @@ public class ClientHandler implements Runnable {
 
                         case "login":
                             User loginUser = (User) request.getData();
-                            User existingUser = userService.findUser(loginUser.getUsername(), loginUser.getPassword(), loginUser.getRole());
+                            existingUser = userService.findUser(loginUser.getUsername(), loginUser.getPassword(), loginUser.getRole());
 
                             if (existingUser != null) {
                                 out.writeObject(new Response(true, existingUser));
@@ -186,47 +187,74 @@ public class ClientHandler implements Runnable {
 
 
                         case "addToCart":
-                            Map<String, Object> data = (Map<String, Object>) request.getData();
-                            int productId = (Integer) data.get("productId");
-                            int quantity = (Integer) data.get("quantity");
-                            Product product = productService.getProductById(productId);  // Добавьте этот метод в ProductService
-                            if (product != null) {
-                                cartService.addProduct(product, quantity);
-                                out.writeObject(new Response(true, "Товар добавлен в корзину"));
-                            } else {
-                                out.writeObject(new Response(false, "Товар не найден"));
+                            try {
+                                if (orderService == null) {
+                                    orderService = new OrderService();
+                                    User user = (User) request.getUser();
+                                    existingUser = userService.findUser(user.getUsername(), user.getPassword(), user.getRole());
+                                    orderService.setCurrentUser(existingUser);
+                                }
+                                User user = (User) request.getUser();
+                                existingUser = userService.findUser(user.getUsername(), user.getPassword(), user.getRole());
+                                orderService.setCurrentUser(existingUser);
+                                Map<String, Object> data = (Map<String, Object>) request.getData();
+                                int productId = (Integer) data.get("productId");
+                                int quantity = (Integer) data.get("quantity");
+
+                                Product product = productService.getProductById(productId);
+                                if (product == null) {
+                                    out.writeObject(new Response(false, "Товар не найден"));
+                                    break;
+                                }
+
+                                boolean success = orderService.addToCart(product, quantity);
+                                if (success) {
+                                    out.writeObject(new Response(true, "Товар добавлен в корзину"));
+                                } else {
+                                    // Получаем количество товара на складе для информативного сообщения
+                                    int available = product.getQuantity();
+                                    out.writeObject(new Response(false,
+                                            available == 0 ? "Товар закончился" :
+                                                    "Максимальное количество: " + available));
+                                }
+                            } catch (Exception e) {
+                                System.err.println("Ошибка при добавлении в корзину: " + e.getMessage());
+                                out.writeObject(new Response(false, "Внутренняя ошибка сервера"));
                             }
                             out.flush();
                             break;
 
                         case "removeFromCart":
+                            User user = (User) request.getUser();
+                            existingUser = userService.findUser(user.getUsername(), user.getPassword(), user.getRole());
+                            orderService.setCurrentUser(existingUser);
                             int prodIdToRemove = (Integer) request.getData();
                             Product prodToRemove = productService.getProductById(prodIdToRemove);
                             if (prodToRemove != null) {
-                                cartService.removeProduct(prodToRemove);
-                                out.writeObject(new Response(true, "Товар удалён из корзины"));
+                                boolean success = orderService.removeFromCart(prodToRemove);
+                                out.writeObject(new Response(success, success ? "Товар удалён из корзины" : "Ошибка удаления из корзины"));
                             } else {
                                 out.writeObject(new Response(false, "Товар не найден"));
                             }
                             out.flush();
+                            break;
+                        case "updateCartQuantity":
+                            Map<String, Object> data = (Map<String, Object>) request.getData();
+                            User curUser = (User) data.get("userId");
+                            int productId = (Integer) data.get("productId");
+                            int quantity = (Integer) data.get("quantity");
+
+                            orderService.setCurrentUser(curUser);
+                            boolean success = orderService.updateQuantity(productId, quantity);
+                            out.writeObject(new Response(success, success ? "Товар обновлен" : "Ошибка обновления"));
                             break;
 
-                        case "updateCartQuantity":
-                            Map<String, Object> updateData = (Map<String, Object>) request.getData();
-                            int pid = (Integer) updateData.get("productId");
-                            int newQty = (Integer) updateData.get("quantity");
-                            Product prodToUpdate = productService.getProductById(pid);
-                            if (prodToUpdate != null) {
-                                cartService.updateQuantity(prodToUpdate, newQty);
-                                out.writeObject(new Response(true, "Количество обновлено"));
-                            } else {
-                                out.writeObject(new Response(false, "Товар не найден"));
-                            }
-                            out.flush();
-                            break;
 
                         case "getCart":
-                            List<CartItem> cartItems = cartService.getItems();
+                            User use = (User) request.getData();
+                            existingUser = userService.findUser(use.getUsername(), use.getPassword(), use.getRole());
+                            orderService.setCurrentUser(existingUser);
+                            List<CartItem> cartItems = orderService.getCartItems();
                             out.writeObject(new Response(true, cartItems));
                             out.flush();
                             break;
@@ -246,6 +274,27 @@ public class ClientHandler implements Runnable {
                             }
                             out.flush();
                             break;
+
+                        case "placeOrder":
+                            try {
+                                handlePlaceOrder(request, out);
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                                out.writeObject(new Response(false, "Ошибка при оформлении заказа: " + e.getMessage()));
+                            }
+                            out.flush();
+                            break;
+
+                        case "getOrdersByUserId":
+                            int userId = (Integer) request.getData();
+                            List<Order> ordersByUser = orderService.getOrdersByUserId(userId);
+                            out.writeObject(new Response(true, ordersByUser));
+                            out.flush();
+                            break;
+
+
+
+
 
 
                         default:
@@ -271,4 +320,33 @@ public class ClientHandler implements Runnable {
             }
         }
     }
+
+    private void handlePlaceOrder(Request request, ObjectOutputStream out) throws IOException {
+        Order order = (Order) request.getData();
+
+        // Проверка пользователя
+        if (order.getUser() == null || order.getUser().getId() == 0) {
+            out.writeObject(new Response(false, "Пользователь не указан или не авторизован"));
+            return;  // прерываем обработку, пользователь не задан
+        }
+
+        // Устанавливаем текущего пользователя
+        orderService.setCurrentUser(order.getUser());
+
+        // Логируем пользователя (для отладки)
+        System.out.println("Current user: " + order.getUser().getUsername() + ", ID: " + order.getUser().getId());
+
+        // Вызываем оформление заказа
+        boolean success = orderService.placeOrder(
+                order.getPaymentMethod(),
+                order.getDeliveryMethod(),
+                order.getDeliveryDetails()
+        );
+
+        out.writeObject(new Response(success, success ? "Заказ оформлен" : "Не удалось оформить заказ"));
+    }
+
+
+
+
 }

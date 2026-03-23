@@ -17,7 +17,7 @@ public class ClientApp extends Application {
         FXMLLoader loader = new FXMLLoader(fxmlLocation);
         Parent root = loader.load();
 
-        primaryStage.setTitle("TECHSTORE - Добро пожаловать");
+        primaryStage.setTitle("Computer_store");
         primaryStage.setScene(new Scene(root));
         primaryStage.setResizable(false);
         primaryStage.show();

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20" style="-fx-background-color: aquamarine;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.ManagerReportsController">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <TableView fx:id="reportTable" prefHeight="300" style="-fx-background-color: lightcyan;">
+        <columns>
+            <TableColumn fx:id="categoryColumn" prefWidth="200" resizable="false" style="-fx-background-color: lightcyan;" text="Категория" />
+            <TableColumn fx:id="soldColumn" prefWidth="204.0" resizable="false" style="-fx-background-color: lightcyan;" text="Продано (шт)" />
+            <TableColumn fx:id="revenueColumn" prefWidth="196.0" resizable="false" style="-fx-background-color: lightcyan;" text="Выручка (BYN)" />
+        </columns>
+    </TableView>
+
+    <BarChart fx:id="salesChart" prefHeight="300" prefWidth="600" style="-fx-background-color: aquamarine;" title="Продажи по категориям">
+        <xAxis>
+            <CategoryAxis label="Категория" />
+        </xAxis>
+        <yAxis>
+            <NumberAxis label="Продано (шт)" />
+        </yAxis>
+    </BarChart>
+</VBox>

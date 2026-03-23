@@ -6,7 +6,7 @@
 <?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.layout.BorderPane?>
 
-<BorderPane prefHeight="475" prefWidth="625" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.ManageProductsController">
+<BorderPane prefHeight="475" prefWidth="625" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.ManageProductsController">
     <top>
         <ToolBar style="-fx-background-color: aquamarine;">
             <Button onAction="#onAddClicked" style="-fx-background-color: lightcyan;" text="Добавить" />
@@ -17,12 +17,12 @@
     <center>
         <TableView fx:id="productTable" style="-fx-background-color: lightcyan;">
             <columns>
-                <TableColumn fx:id="idColumn" editable="false" prefWidth="49.59997481107712" text="ID" />
-                <TableColumn fx:id="nameColumn" editable="false" prefWidth="122.39993667602539" text="Название" />
-                <TableColumn fx:id="descriptionColumn" editable="false" prefWidth="216.0000457763672" text="Описание" />
-                <TableColumn fx:id="priceColumn" editable="false" prefWidth="53.5999755859375" text="Цена" />
-                <TableColumn fx:id="quantityColumn" editable="false" prefWidth="79.199951171875" text="Количество" />
-                <TableColumn fx:id="categoryColumn" editable="false" prefWidth="108.7999267578125" text="Категория" />
+                <TableColumn fx:id="idColumn" editable="false" prefWidth="49.59997481107712" style="-fx-background-color: lightcyan;" text="ID" />
+                <TableColumn fx:id="nameColumn" editable="false" prefWidth="122.39993667602539" style="-fx-background-color: lightcyan;" text="Название" />
+                <TableColumn fx:id="descriptionColumn" editable="false" prefWidth="216.0000457763672" style="-fx-background-color: lightcyan;" text="Описание" />
+                <TableColumn fx:id="priceColumn" editable="false" prefWidth="53.5999755859375" style="-fx-background-color: lightcyan;" text="Цена" />
+                <TableColumn fx:id="quantityColumn" editable="false" prefWidth="79.199951171875" style="-fx-background-color: lightcyan;" text="Количество" />
+                <TableColumn fx:id="categoryColumn" editable="false" prefWidth="108.7999267578125" style="-fx-background-color: lightcyan;" text="Категория" />
             </columns>
         </TableView>
     </center>

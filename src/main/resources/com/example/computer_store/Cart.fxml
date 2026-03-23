@@ -1,22 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 
-<VBox spacing="10" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.computer_store.client.controller.CartController" prefWidth="600" prefHeight="400">
-    <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="400" prefWidth="600" spacing="10" style="-fx-background-color: aquamarine;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.CartController">
+    <TableView fx:id="cartTable" style="-fx-background-color: lightcyan;" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="nameColumn" text="Название" prefWidth="150"/>
-            <TableColumn fx:id="priceColumn" text="Цена за шт." prefWidth="100"/>
-            <TableColumn fx:id="quantityColumn" text="Количество" prefWidth="150"/>
-            <TableColumn fx:id="totalPriceColumn" text="Сумма" prefWidth="100"/>
-            <TableColumn fx:id="removeColumn" text="Удалить" prefWidth="70"/>
+            <TableColumn fx:id="nameColumn" prefWidth="150" style="-fx-background-color: lightcyan;" text="Название" />
+            <TableColumn fx:id="priceColumn" prefWidth="100" style="-fx-background-color: lightcyan;" text="Цена за шт." />
+            <TableColumn fx:id="quantityColumn" prefWidth="150" style="-fx-background-color: lightcyan;" text="Количество" />
+            <TableColumn fx:id="totalPriceColumn" prefWidth="100" style="-fx-background-color: lightcyan;" text="Сумма" />
+            <TableColumn fx:id="removeColumn" minWidth="0.0" prefWidth="98.4000244140625" style="-fx-background-color: lightcyan;" text="Удалить" />
         </columns>
     </TableView>
 
-    <HBox spacing="20" alignment="CENTER_RIGHT">
-        <Label text="Общая сумма:"/>
-        <Label fx:id="totalSumLabel" text="0.0" style="-fx-font-weight: bold;"/>
-        <Button text="Оформить заказ" onAction="#onCheckoutClicked"/>
-        <Button text="Закрыть" onAction="#onCloseClicked"/>
+    <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-background-color: aquamarine;">
+        <Label text="Общая сумма:">
+         <HBox.margin>
+            <Insets bottom="8.0" />
+         </HBox.margin></Label>
+        <Label fx:id="totalSumLabel" style="-fx-font-weight: bold;" text="0.0">
+         <HBox.margin>
+            <Insets bottom="8.0" />
+         </HBox.margin></Label>
+        <Button onAction="#onCheckoutClicked" style="-fx-background-color: lightcyan;" text="Оформить заказ">
+         <HBox.margin>
+            <Insets bottom="8.0" />
+         </HBox.margin></Button>
+        <Button onAction="#onCloseClicked" style="-fx-background-color: lightcyan;" text="Закрыть">
+         <HBox.margin>
+            <Insets bottom="8.0" right="9.0" />
+         </HBox.margin></Button>
     </HBox>
 </VBox>

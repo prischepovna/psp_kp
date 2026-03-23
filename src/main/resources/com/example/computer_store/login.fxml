@@ -12,19 +12,19 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="350" prefWidth="450" style="-fx-background-color: aquamarine;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.LoginController">
+<AnchorPane prefHeight="426.0" prefWidth="505.0" style="-fx-background-color: aquamarine;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.LoginController">
     <children>
-        <VBox alignment="CENTER" layoutX="55.0" layoutY="48.0" prefHeight="254.0" prefWidth="339.0" spacing="15">
+        <VBox alignment="CENTER" layoutX="41.0" layoutY="52.0" prefHeight="322.0" prefWidth="422.0" spacing="15">
             <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Авторизация">
             <font>
-               <Font name="Tahoma" size="24.0" />
+               <Font name="Tahoma" size="28.0" />
             </font>
             <VBox.margin>
                <Insets bottom="10.0" />
             </VBox.margin></Label>
-            <TextField fx:id="loginField" prefWidth="250" promptText="Логин" style="-fx-background-color: lightcyan;" />
-            <PasswordField fx:id="passwordField" prefWidth="250" promptText="Пароль" style="-fx-background-color: lightcyan;" />
-            <ComboBox fx:id="roleComboBox" prefHeight="26.0" prefWidth="306.0" style="-fx-background-color: lightcyan;">
+            <TextField fx:id="loginField" prefHeight="35.0" prefWidth="420.0" promptText="Логин" style="-fx-background-color: lightcyan;" />
+            <PasswordField fx:id="passwordField" prefHeight="35.0" prefWidth="420.0" promptText="Пароль" style="-fx-background-color: lightcyan;" />
+            <ComboBox fx:id="roleComboBox" prefHeight="35.0" prefWidth="420.0" style="-fx-background-color: lightcyan;">
                 <items>
                     <FXCollections fx:factory="observableArrayList">
                         <String fx:value="CLIENT" />
@@ -33,7 +33,7 @@
                     </FXCollections>
                 </items>
             </ComboBox>
-            <Button onAction="#onLoginButtonClick" prefWidth="150" style="-fx-background-color: lightcyan;" text="Войти">
+            <Button onAction="#onLoginButtonClick" prefHeight="35.0" prefWidth="200.0" style="-fx-background-color: lightcyan;" text="Войти">
             <font>
                <Font name="System Bold" size="12.0" />
             </font></Button>

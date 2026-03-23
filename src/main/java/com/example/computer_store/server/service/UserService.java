@@ -6,6 +6,8 @@ import com.example.computer_store.server.model.User;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.example.computer_store.util.PasswordUtil.hashPassword;
+
 public class UserService {
     private UserDAO userDAO = new UserDAO();
 
@@ -40,6 +42,7 @@ public class UserService {
     }
 
     public User findUser(String username, String password, String role) {
+
         List<User> allUsers = userDAO.getAllUsers();
 
         for (User user : allUsers) {

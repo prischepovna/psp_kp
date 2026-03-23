@@ -6,16 +6,16 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.StaffMainMenuController">
+<AnchorPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.StaffMainMenuController">
     <VBox alignment="CENTER" layoutX="51.0" layoutY="47.0" prefHeight="331.0" prefWidth="402.0" spacing="10" style="-fx-background-color: aquamarine;">
         <Label text="Меню менеджера">
             <font>
-                <Font name="Tahoma" size="24.0" />
+                <Font name="Tahoma" size="26.0" />
             </font></Label>
         <Label text="">
             <Font name="Tahoma" size="24.0" />
         </Label>
-        <Button onAction="#onViewProfileClicked" style="-fx-background-color: lightcyan;" text="Просмотр личного кабинета">
+        <Button onAction="#onViewStoreReviewsClicked" style="-fx-background-color: lightcyan;" text="Просмотреть отзывы">
          <font>
             <Font size="14.0" />
          </font></Button>
@@ -23,17 +23,14 @@
          <font>
             <Font size="14.0" />
          </font></Button>
-        <Button onAction="#onProcessOrdersClicked" style="-fx-background-color: lightcyan;" text="Обработка заказов">
-         <font>
-            <Font size="14.0" />
-         </font></Button>
         <Button onAction="#onManageProductsClicked" style="-fx-background-color: lightcyan;" text="Управление товарами">
          <font>
             <Font size="14.0" />
          </font></Button>
-        <Button onAction="#onGenerateReportsClicked" style="-fx-background-color: lightcyan;" text="Составление отчетов">
-         <font>
-            <Font size="14.0" />
-         </font></Button>
+        <Button onAction="#onViewSalesReportClicked" style="-fx-background-color: lightcyan;" text="Отчёт по продажам">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Button>
     </VBox>
 </AnchorPane>

@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="426" prefWidth="505" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.ClientMainMenuController">
+<StackPane prefHeight="426" prefWidth="505" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.ClientMainMenuController">
     <VBox alignment="CENTER" spacing="10" style="-fx-background-color: aquamarine;">
         <Label text="Меню клиента">
             <font>
@@ -23,10 +23,6 @@
          <opaqueInsets>
             <Insets />
          </opaqueInsets></Button>
-        <Button onAction="#onPlaceOrderClicked" style="-fx-background-color: lightcyan;" text="Оформление заказа">
-         <font>
-            <Font size="14.0" />
-         </font></Button>
         <Button onAction="#onAddToCartClicked" style="-fx-background-color: lightcyan;" text="Просмотр корзины">
          <font>
             <Font size="14.0" />
@@ -43,7 +39,7 @@
          <font>
             <Font size="14.0" />
          </font></Button>
-        <Button onAction="#onSupportRequestClicked" style="-fx-background-color: lightcyan;" text="Обращение в службу поддержки">
+        <Button onAction="#onSupportRequestClicked" style="-fx-background-color: lightcyan;" text="Написать отзыв о приложении">
          <font>
             <Font size="14.0" />
          </font></Button>

@@ -12,12 +12,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.RegisterController">
+<AnchorPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.RegisterController">
     <children>
         <VBox alignment="CENTER" layoutX="37.0" layoutY="66.0" prefHeight="294.0" prefWidth="429.0" spacing="12">
             <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Регистрация">
             <font>
-               <Font name="Tahoma" size="18.0" />
+               <Font name="Tahoma" size="24.0" />
             </font>
             <VBox.margin>
                <Insets />

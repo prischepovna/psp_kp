@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane style="-fx-background-color: aquamarine;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.OrdersHistoryController">
+
+    <top>
+        <Label style="-fx-font-size: 18px;" text="История заказов">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+         <font>
+            <Font name="Tahoma" size="19.0" />
+         </font>
+        </Label>
+    </top>
+
+    <center>
+        <TableView fx:id="ordersTable" prefHeight="400" prefWidth="600" style="-fx-background-color: lightcyan;">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="127.20001220703125" style="-fx-background-color: lightcyan;" text="Номер заказа" />
+                <TableColumn fx:id="statusColumn" prefWidth="471.20001220703125" style="-fx-background-color: lightcyan;" text="Статус" />
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>

@@ -11,6 +11,7 @@ module com.example.computer_store {
 
     // Lombok (если используешь аннотации)
     requires static lombok;
+    requires java.desktop;
 
     // Открываем пакеты для FXML и рефлексии (JavaFX)
     opens com.example.computer_store to javafx.fxml;

@@ -15,6 +15,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 
+import static com.example.computer_store.util.PasswordUtil.hashPassword;
+
 public class LoginController {
 
     @FXML private TextField loginField;
@@ -44,7 +46,7 @@ public class LoginController {
         ) {
             User user = new User();
             user.setUsername(username);
-            user.setPassword(password);
+            user.setPassword(hashPassword(password));
             user.setRole(role);
 
             out.writeObject(new Request("login", user));

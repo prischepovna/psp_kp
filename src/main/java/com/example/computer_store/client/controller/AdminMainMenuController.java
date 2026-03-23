@@ -24,10 +24,7 @@ public class AdminMainMenuController {
         loadWindow("/com/example/computer_store/ManageClients.fxml", "Управление клиентами");
     }
 
-    @FXML
-    private void onGenerateReportsClicked() {
-        loadWindow("/com/example/computer_store/Reports.fxml", "Составление отчетов");
-    }
+
 
     private void loadWindow(String fxmlPath, String title) {
         try {

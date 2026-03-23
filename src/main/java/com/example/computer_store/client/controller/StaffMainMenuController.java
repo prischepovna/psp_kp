@@ -8,23 +8,40 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 
 public class StaffMainMenuController {
 
     @FXML
-    private void onViewProfileClicked() {
+    public void onViewStoreReviewsClicked() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/computer_store/ManagerReviews.fxml"));
+            Parent root = loader.load();
 
+            Stage stage = new Stage();
+            stage.setTitle("Отзывы о магазине");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
     private void onViewOrdersClicked() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/computer_store/ManagerOrders.fxml"));
+            Parent root = loader.load();
 
-    }
-
-    @FXML
-    private void onProcessOrdersClicked() {
-
+            Stage stage = new Stage();
+            stage.setTitle("Все заказы (Менеджер)");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Ошибка", "Не удалось загрузить окно со списком заказов.");
+        }
     }
 
 
@@ -34,10 +51,7 @@ public class StaffMainMenuController {
         loadWindow("/com/example/computer_store/ManageProducts.fxml", "Управление товарами");
     }
 
-    @FXML
-    private void onGenerateReportsClicked() {
-        loadWindow("/com/example/computer_store/Reports.fxml", "Составление отчетов");
-    }
+
 
     private void loadWindow(String fxmlPath, String title) {
         try {
@@ -54,6 +68,12 @@ public class StaffMainMenuController {
         }
     }
 
+    @FXML
+    private void onViewSalesReportClicked() {
+        loadWindow("/com/example/computer_store/ManagerReports.fxml", "Отчёт по продажам");
+    }
+
+
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);
@@ -61,4 +81,6 @@ public class StaffMainMenuController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+
 }

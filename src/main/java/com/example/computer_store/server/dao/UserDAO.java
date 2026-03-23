@@ -4,6 +4,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.computer_store.server.model.Order;
 import com.example.computer_store.server.model.User;
 import com.example.computer_store.util.DBUtil;
 
@@ -176,6 +177,31 @@ public class UserDAO {
         return false;
     }
 
+
+    public List<Order> getOrdersByUserId(int userId) {
+        List<Order> orders = new ArrayList<>();
+        String sql = "SELECT * FROM orders WHERE user_id = ?";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Order order = new Order();
+                order.setId(rs.getInt("id"));
+
+                // Получаем объект User по userId и устанавливаем в Order
+                User user = getUserById(rs.getInt("user_id"));
+                order.setUser(user);
+
+                order.setStatus(rs.getString("status"));
+                // TODO: заполни остальные поля заказа, если нужно
+                orders.add(order);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return orders;
+    }
 
 
 }

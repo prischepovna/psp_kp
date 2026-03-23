@@ -19,7 +19,7 @@
         </Label>
         <Button onAction="#onManageManagersClicked" prefHeight="53.0" prefWidth="185.0" style="-fx-background-color: lightcyan;" text="Управление менеджерами" />
         <Button onAction="#onManageClientsClicked" prefHeight="55.0" prefWidth="187.0" style="-fx-background-color: lightcyan;" text="Управление клиентами" />
-        <Button onAction="#onGenerateReportsClicked" prefHeight="55.0" prefWidth="189.0" style="-fx-background-color: lightcyan;" text="Составление отчетов" />
+
     </VBox>
 
 </StackPane>

@@ -8,10 +8,10 @@
     <center>
         <TableView fx:id="productTable" prefHeight="450" prefWidth="600" style="-fx-background-color: aquamarine;">
             <columns>
-                <TableColumn fx:id="nameColumn" maxWidth="150.0" minWidth="150.0" prefWidth="159.0" resizable="false" text="Название" />
-                <TableColumn fx:id="descriptionColumn" maxWidth="240.0" minWidth="240.0" prefWidth="240.0" resizable="false" text="Описание" />
-                <TableColumn fx:id="priceColumn" maxWidth="85.0" minWidth="85.0" prefWidth="85.0" resizable="false" text="Цена" />
-                <TableColumn fx:id="quantityColumn" maxWidth="120" minWidth="120.0" prefWidth="120" resizable="false" text="Количество" />
+                <TableColumn fx:id="nameColumn" maxWidth="150.0" minWidth="150.0" prefWidth="159.0" resizable="false" style="-fx-background-color: lightcyan;" text="Название" />
+                <TableColumn fx:id="descriptionColumn" maxWidth="240.0" minWidth="240.0" prefWidth="240.0" resizable="false" style="-fx-background-color: lightcyan;" text="Описание" />
+                <TableColumn fx:id="priceColumn" maxWidth="85.0" minWidth="85.0" prefWidth="85.0" resizable="false" style="-fx-background-color: lightcyan;" text="Цена" />
+                <TableColumn fx:id="quantityColumn" maxWidth="120" minWidth="120.0" prefWidth="120" resizable="false" style="-fx-background-color: lightcyan;" text="Количество" />
             </columns>
         </TableView>
     </center>

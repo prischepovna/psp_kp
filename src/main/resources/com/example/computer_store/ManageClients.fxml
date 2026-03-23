@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.computer_store.client.controller.ManageClientsController">
+<BorderPane prefHeight="426" prefWidth="505" style="-fx-background-color: aquamarine;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.ManageClientsController">
     <top>
         <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Управление клиентами" textAlignment="CENTER" BorderPane.alignment="CENTER">
          <font>
@@ -19,9 +19,9 @@
     <center>
         <TableView fx:id="clientsTable" prefHeight="300" style="-fx-background-color: lightcyan;">
             <columns>
-                <TableColumn fx:id="idColumn" editable="false" text="ID" />
-                <TableColumn fx:id="nameColumn" editable="false" prefWidth="296.7999725341797" text="Имя" />
-                <TableColumn fx:id="phoneColumn" editable="false" minWidth="0.0" prefWidth="129.60003662109375" text="Телефон" />
+                <TableColumn fx:id="idColumn" editable="false" resizable="false" style="-fx-background-color: lightcyan;" text="ID" />
+                <TableColumn fx:id="nameColumn" editable="false" prefWidth="260.0" resizable="false" style="-fx-background-color: lightcyan;" text="Имя" />
+                <TableColumn fx:id="phoneColumn" editable="false" minWidth="0.0" prefWidth="165.0" resizable="false" style="-fx-background-color: lightcyan;" text="Телефон" />
             </columns>
         </TableView>
     </center>

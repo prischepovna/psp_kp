@@ -21,6 +21,14 @@ public class Product implements Serializable {
 
     public Product() {}
 
+    public Product(int id, String name, String description, double price, int stockQuantity) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.quantity = stockQuantity;
+    }
+
     public int getId() {
         return id;
     }
@@ -98,10 +106,4 @@ public class Product implements Serializable {
         inCartProperty = new SimpleBooleanProperty(inCart);
         return this;
     }
-
-    @Override
-    public String toString() {
-        return name + " (" + price + "BYN)";
-    }
-
 }

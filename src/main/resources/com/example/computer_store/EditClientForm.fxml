@@ -1,26 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.control.*?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox spacing="10" alignment="CENTER" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.computer_store.client.controller.EditClientFormController"
-      prefWidth="505" prefHeight="426" style="-fx-padding: 20;">
+<VBox alignment="CENTER" prefHeight="426" prefWidth="505" spacing="10" style="-fx-padding: 20; -fx-background-color: aquamarine;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.computer_store.client.controller.EditClientFormController">
 
-    <Label text="Редактировать клиента"/>
+    <Label text="Редактировать клиента">
+      <font>
+         <Font name="Tahoma" size="24.0" />
+      </font></Label>
 
-    <TextField fx:id="usernameField" promptText="Логин" editable="false" disable="true"/>
-    <PasswordField fx:id="passwordField" promptText="Пароль" editable="false" disable="true"/>
-    <TextField fx:id="nameField" promptText="Имя" editable="false" disable="true"/>
+    <TextField fx:id="usernameField" disable="true" editable="false" promptText="Логин" style="-fx-background-color: lightcyan;" />
+    <PasswordField fx:id="passwordField" disable="true" editable="false" promptText="Пароль" style="-fx-background-color: lightcyan;" />
+    <TextField fx:id="nameField" disable="true" editable="false" promptText="Имя" style="-fx-background-color: lightcyan;" />
 
-    <TextField fx:id="emailField" promptText="Email"/>
-    <TextField fx:id="phoneField" promptText="Телефон"/>
+    <TextField fx:id="emailField" promptText="Email" style="-fx-background-color: lightcyan;" />
+    <TextField fx:id="phoneField" promptText="Телефон" style="-fx-background-color: lightcyan;" />
 
-    <ComboBox fx:id="roleComboBox" promptText="Роль" disable="true"/>
+    <ComboBox fx:id="roleComboBox" disable="true" promptText="Роль" style="-fx-background-color: lightcyan;" />
 
     <HBox spacing="10">
-        <Button text="Сохранить" onAction="#onSave"/>
-        <Button text="Отмена" onAction="#onCancel"/>
+        <Button onAction="#onSave" style="-fx-background-color: lightcyan;" text="Сохранить" />
+        <Button onAction="#onCancel" style="-fx-background-color: lightcyan;" text="Отмена" />
     </HBox>
 </VBox>
